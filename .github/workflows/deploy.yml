@@ -1,0 +1,47 @@
+# Uploads the Laravel API to the runasp.net hosting by FTP.
+# Started by hand only (Actions tab → Deploy API → Run workflow), because a database
+# change still has to be applied on the server after the upload.
+#
+# One-time setup — GitHub repo → Settings → Secrets and variables → Actions:
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (the API site's FTP details)
+#   FTP_REMOTE_DIR                           the API folder on the server, e.g. /wwwroot/  (must end with /)
+# The server keeps its own .env and storage/ folder; they are never uploaded or overwritten.
+name: Deploy API
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+
+      - name: Install PHP packages (production)
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      - name: Upload to the hosting (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .env
+            .env.*
+            storage/**
+            node_modules/**
+            tests/**
+            **/*.log
