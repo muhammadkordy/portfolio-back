@@ -10,8 +10,8 @@ class ClientsSeeder extends Seeder
     public function run(): void
     {
         $clients = [
-            ['name' => 'Egyptian Cotton Hub (ECH)',                  'affiliation_note' => 'Senior management — affiliated with the Egyptian Cabinet'],
-            ['name' => 'Cotton & Textile Industries Holding Co.',    'affiliation_note' => 'CTIHC — parent holding company'],
+            ['name' => 'Egyptian Cotton Hub (ECH)',                  'affiliation_note' => 'Senior management, affiliated with the Egyptian Cabinet'],
+            ['name' => 'Cotton & Textile Industries Holding Co.',    'affiliation_note' => 'CTIHC, parent holding company'],
             ['name' => 'Nit Home',                                   'affiliation_note' => 'Brand established under ECH'],
             ['name' => 'MEHALLA Home',                               'affiliation_note' => 'Brand established under ECH'],
             ['name' => 'ECH Care',                                   'affiliation_note' => 'Brand established under ECH'],

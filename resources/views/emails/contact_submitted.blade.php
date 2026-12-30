@@ -7,7 +7,7 @@
 <body style="font-family: 'Segoe UI', Arial, sans-serif; background:#f7f7f5; padding:24px; color:#111;">
     <div style="max-width:640px; margin:0 auto; background:#ffffff; padding:32px; border:1px solid #ececec;">
         <div style="border-bottom:2px solid #1B2F5B; padding-bottom:12px; margin-bottom:24px;">
-            <h1 style="margin:0; color:#1B2F5B; font-size:20px; letter-spacing:0.5px;">New Enquiry — Muhammad Kordy Portfolio</h1>
+            <h1 style="margin:0; color:#1B2F5B; font-size:20px; letter-spacing:0.5px;">New Enquiry, Muhammad Kordy Portfolio</h1>
             <p style="margin:6px 0 0; color:#666; font-size:13px;">Received {{ $contact->created_at->format('d M Y, H:i') }}</p>
         </div>
 
@@ -42,7 +42,7 @@
         </div>
 
         <div style="margin-top:32px; padding-top:16px; border-top:1px solid #ececec; color:#999; font-size:12px;">
-            Muhammad Kordy Moustafa — Business Intelligence, Market Insights & Corporate Event Planning.
+            Muhammad Kordy Moustafa, Business Intelligence, Market Insights & Corporate Event Planning.
         </div>
     </div>
 </body>

@@ -20,7 +20,7 @@ class ContactSubmitted extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Portfolio Enquiry — ' . ($this->contact->organization ?: $this->contact->name),
+            subject: 'New Portfolio Enquiry, ' . ($this->contact->organization ?: $this->contact->name),
         );
     }
 

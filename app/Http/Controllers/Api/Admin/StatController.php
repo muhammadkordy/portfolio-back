@@ -42,7 +42,8 @@ class StatController extends Controller
     private function validateData(Request $request, ?int $id = null): array
     {
         return $request->validate([
-            'label'  => 'required|string|max:200',
+            'label'    => 'required|string|max:200',
+            'label_ar' => 'nullable|string|max:200',
             'value'  => 'required|string|max:50',
             'suffix' => 'nullable|string|max:20',
             'order'  => 'nullable|integer',

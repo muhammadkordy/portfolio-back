@@ -18,7 +18,7 @@ class ServicesSeeder extends Seeder
             [
                 'icon' => 'compass',
                 'title' => 'Feasibility Studies',
-                'description' => 'Bankable feasibility studies covering market sizing, technical viability, financial modeling, and risk assessment — engineered for institutional decision-making.',
+                'description' => 'Bankable feasibility studies covering market sizing, technical viability, financial modeling, and risk assessment, engineered for institutional decision-making.',
             ],
             [
                 'icon' => 'search',
@@ -33,7 +33,7 @@ class ServicesSeeder extends Seeder
             [
                 'icon' => 'calendar',
                 'title' => 'Corporate Event & Exhibition Planning',
-                'description' => 'End-to-end planning of B2B, DTC, and B2G exhibitions — from concept and budgeting to ROI measurement across local and international stages.',
+                'description' => 'End-to-end planning of B2B, DTC, and B2G exhibitions, from concept and budgeting to ROI measurement across local and international stages.',
             ],
             [
                 'icon' => 'sparkle',

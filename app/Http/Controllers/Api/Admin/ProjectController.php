@@ -39,11 +39,25 @@ class ProjectController extends Controller
     private function validateData(Request $request): array
     {
         return $request->validate([
-            'title'      => 'required|string|max:200',
-            'scope'      => 'required|string|max:3000',
-            'key_result' => 'required|string|max:500',
-            'order'      => 'nullable|integer',
-            'active'     => 'nullable|boolean',
+            'title'         => 'required|string|max:200',
+            'scope'         => 'required|string|max:3000',
+            'key_result'    => 'nullable|string|max:255',
+            'category'      => 'nullable|string|max:255',
+            'role'          => 'nullable|string|max:500',
+            'methods'       => 'nullable|string|max:500',
+            'output'        => 'nullable|string|max:500',
+            'title_ar'      => 'nullable|string|max:255',
+            'category_ar'   => 'nullable|string|max:255',
+            'scope_ar'      => 'nullable|string|max:3000',
+            'key_result_ar' => 'nullable|string|max:255',
+            'role_ar'       => 'nullable|string|max:500',
+            'methods_ar'    => 'nullable|string|max:500',
+            'output_ar'     => 'nullable|string|max:500',
+            'icon'          => 'nullable|string|max:50',
+            'visual'        => 'nullable|string|max:50',
+            'report_url'    => ['nullable', 'string', 'max:255', 'regex:/^\\/[A-Za-z0-9\\/_-]*$/'],
+            'order'         => 'nullable|integer',
+            'active'        => 'nullable|boolean',
         ]);
     }
 }
