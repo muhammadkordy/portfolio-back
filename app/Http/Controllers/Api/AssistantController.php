@@ -19,9 +19,12 @@ class AssistantController extends Controller
     {
         $data = $request->validate([
             'lang'               => 'nullable|in:ar,en',
-            'messages'           => 'required|array|min:1|max:12',
+            'mode'               => 'nullable|in:brief,chat',
+            'page'               => 'nullable|string|max:120',
+            'context'            => 'nullable|string|max:3000',
+            'messages'           => 'required|array|min:1|max:30',
             'messages.*.role'    => 'required|in:user,assistant',
-            'messages.*.content' => 'required|string|max:1200',
+            'messages.*.content' => 'required|string|max:4000',
         ]);
 
         if (! $ai->configured()) {
@@ -34,12 +37,22 @@ class AssistantController extends Controller
             return response()->json(['ok' => false, 'reason' => 'bad_request'], 422);
         }
 
-        $reply = $ai->generate($knowledge->systemPrompt($data['lang'] ?? 'ar'), $messages);
+        $system = $knowledge->systemPrompt(
+            $data['lang'] ?? 'ar',
+            $data['mode'] ?? 'chat',
+            (string) ($data['page'] ?? ''),
+            (string) ($data['context'] ?? ''),
+        );
+
+        $reply = $ai->generate($system, $messages, 900);
 
         if ($reply === null) {
             return response()->json(['ok' => false, 'reason' => 'unavailable'], 200);
         }
 
-        return response()->json(['ok' => true, 'reply' => $reply]);
+        // House rule: never the em dash.
+        $reply = str_replace(["\u{2014}", "\u{2013}"], "،", $reply);
+
+        return response()->json(['ok' => true, 'reply' => trim($reply)]);
     }
 }
